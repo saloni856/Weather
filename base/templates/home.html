@@ -1,0 +1,71 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>🌤 Weather App</h1>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter City Name"
+            required>
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if data %}
+
+        {% if data.cod == 200 %}
+
+        <div class="weather-card">
+
+            <h2>{{ data.name }}, {{ data.sys.country }}</h2>
+
+            <img
+    src="https://openweathermap.org/img/wn/{{ data.weather.0.icon }}@2x.png"
+    alt="{{ data.weather.0.description }}"
+>
+            <h3>{{ data.weather.0.main }}</h3>
+
+            <p>{{ data.weather.0.description }}</p>
+
+            <div class="details">
+
+                <div class="box">
+                    <h4>🌡 Temperature</h4>
+                    <p>{{ data.main.temp }} °C</p>
+                </div>
+
+                <div class="box">
+                    <h4>🤗 Feels Like</h4>
+                    <p>{{ data.main.feels_like }} °C</p>
+                </div>
+
+                <div class="box">
+                    <h4>💧 Humidity</h4>
+                    <p>{{ data.main.humidity }}%</p>
+                </div>
+
+                <div class="box">
+                    <h4>🌬 Wind Speed</h4>
+                    <p>{{ data.wind.speed }} m/s</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <h2 class="error">City Not Found!</h2>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
